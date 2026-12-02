@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Invite {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  templateId  String   @default("royal-scroll")
+  content     Json
+  editKeyHash String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  wishes      Wish[]
+}
+
+model Wish {
+  id        String   @id @default(cuid())
+  inviteId  String
+  invite    Invite   @relation(fields: [inviteId], references: [id], onDelete: Cascade)
+  name      String
+  relation  String?
+  message   String
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([inviteId, createdAt])
+}

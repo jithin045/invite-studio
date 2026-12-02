@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-serif-en), Georgia, serif;
+  --font-sans: var(--font-sans-en), system-ui, sans-serif;
+  --font-ml: var(--font-malayalam), serif;
+
+  --color-kasavu-gold: #C59B43;
+  --color-kasavu-cream: #FAF7F0;
+  --color-kasavu-deep: #2C241E;
+  --color-kasavu-green: #1F4E3D;
+}
+
+/* Prevent Malayalam conjuncts from clipping */
+.lang-ml {
+  font-family: var(--font-ml);
+  line-height: 1.75;
+}
